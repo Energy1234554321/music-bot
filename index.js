@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const { Client, GatewayIntentBits } = require('discord.js');
 const { joinVoiceChannel, createAudioPlayer, createAudioResource, AudioPlayerStatus } = require('@discordjs/voice');
 const ytdl = require('@distube/ytdl-core');
@@ -14,8 +16,8 @@ const client = new Client({
 
 const prefix = '!';
 
-// ✅ لا تكتب التوكن هنا، نستخدم متغير بيئة
-const TOKEN = process.env.TOKEN;
+// ✅ نقرأ التوكن من ملف .env
+const TOKEN = process.env.DISCORD_TOKEN;
 
 client.on('ready', () => {
     console.log(`✅ Logged in as ${client.user.tag}`);
